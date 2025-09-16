@@ -41,6 +41,7 @@ locals {
     preemptible        = var.preemptible
     preserve_tpu       = var.preserve_tpu
 
+    boot_disk    = var.boot_disk
     data_disks   = var.data_disks
     docker_image = var.docker_image
 

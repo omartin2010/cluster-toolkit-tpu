@@ -111,6 +111,18 @@ variable "data_disks" {
   default     = []
 }
 
+variable "boot_disk" {
+  description = "The data disks to include in the TPU node"
+  type = object({
+    source_image = string
+    disk_size_gb = number
+  })
+  default = {
+    source_image = "projects/cloud-tpu-v2-images/global/images/tpu-vm-v6e-base-20241115-enable-thp-py-311"
+    disk_size_gb = 100
+  }
+}
+
 variable "docker_image" {
   description = "The gcp container registry id docker image to use in the TPU vms, it defaults to us-docker.pkg.dev/schedmd-slurm-public/tpu/slurm-gcp-6-9:tf-none"
   type        = string

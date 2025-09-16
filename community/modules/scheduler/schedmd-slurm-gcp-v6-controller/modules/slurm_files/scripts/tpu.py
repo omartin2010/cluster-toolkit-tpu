@@ -65,6 +65,7 @@ class TPU:
         self._parent = f"projects/{lkp.project}/locations/{nodeset.zone}"
         co = create_client_options(ApiEndpoint.TPU)
         self._client = tpu.TpuClient(client_options=co)
+        # self.boot_disk = nodeset.boot_disk
         self.data_disks = []
         for data_disk in nodeset.data_disks:
             ad = tpu.AttachedDisk()
@@ -238,6 +239,7 @@ class TPU:
             "slurm_cluster_name": self.lkp.cfg.slurm_cluster_name,
             "slurm_bucket_path": self.lkp.cfg.bucket_path,
             "slurm_names": ";".join(slurm_names),
+            # "slurm_boot_disk_image_oli": self.boot_disk.source_image,
             "universe_domain": util.universe_domain(),
         }
         node.tags = [self.lkp.cfg.slurm_cluster_name]
@@ -249,6 +251,7 @@ class TPU:
         node.scheduling_config.spot = self.spot
         node.network_config.subnetwork = self.nodeset.subnetwork
         node.network_config.enable_external_ips = self.enable_public_ip
+        # node.boot_disk = self.boot_disk
         if self.data_disks:
             node.data_disks = self.data_disks
 
