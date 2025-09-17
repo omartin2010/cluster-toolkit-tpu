@@ -283,6 +283,7 @@ slurm ALL= NOPASSWD: /usr/bin/systemctl restart slurmd.service
 slurm ALL= NOPASSWD: /usr/bin/systemctl restart sackd.service
 slurm ALL= NOPASSWD: /usr/bin/systemctl restart slurmctld.service
 """
+    Path("/etc/sudoers.d").mkdir(parents=True, exist_ok=True)
     sudoers_file = Path("/etc/sudoers.d/slurm")
     sudoers_file.write_text(content)
     sudoers_file.chmod(0o0440)
@@ -633,7 +634,7 @@ def main():
             log.exception(f"unexpected error while fetching config, sleeping for {sleep_seconds}s")
         time.sleep(sleep_seconds)
     log.info("Config fetched")
-    setup_cloud_ops()
+    # setup_cloud_ops()
     configure_dirs()
     # call the setup function for the instance type
     {

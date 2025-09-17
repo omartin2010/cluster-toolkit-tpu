@@ -124,8 +124,8 @@ EOF
 	# pass the hostname into slurmd container, so the work distribution frameworks will be able to correctly
 	# identify local address and hostname and coordinate the work
 	# shellcheck disable=SC2086
-	docker run -d --env OS_ENV=slurm_container -v /etc/google-cloud-ops-agent:/etc/google-cloud-ops-agent:ro $CGROUP_FLAGS $TPU_FLAGS --net=host --name=slurmd --hostname="$(hostname -s)" --domainname="$(hostname -d)" --entrypoint=/usr/bin/systemd --restart unless-stopped "$docker_image"
-	docker run -d --env OS_ENV=slurm_container -v /etc/google-cloud-ops-agent:/etc/google-cloud-ops-agent:ro $CGROUP_FLAGS $TPU_FLAGS --net=host --name=slurmd --hostname="$(hostname -s)" --domainname="$(hostname -d)" --entrypoint=/usr/bin/systemd --restart unless-stopped "$docker_image"
+	# docker run -d --env OS_ENV=slurm_container -v /etc/google-cloud-ops-agent:/etc/google-cloud-ops-agent:ro $CGROUP_FLAGS $TPU_FLAGS --net=host --name=slurmd --hostname="$(hostname -s)" --domainname="$(hostname -d)" --entrypoint=/usr/bin/systemd --restart unless-stopped "$docker_image"
+	docker run -d --env OS_ENV=slurm_container $CGROUP_FLAGS $TPU_FLAGS --net=host --name=slurmd --hostname="$(hostname -s)" --domainname="$(hostname -d)" --entrypoint=/usr/bin/systemd --restart unless-stopped "$docker_image"
 	exit 0
 }
 
